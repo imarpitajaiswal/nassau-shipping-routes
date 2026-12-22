@@ -1,0 +1,15 @@
+__pycache__/
+*.zip
+*.csv
+!data/factories.csv
+!data/products.csv
+*.xlsx
+*.env
+*.pyc
+*.venv/
+.streamlit/secrets.toml
+private/
+*.pdf
+!docs/research-paper.pdf
+!docs/government-brief.pdf
+results/

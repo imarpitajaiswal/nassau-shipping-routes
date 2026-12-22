@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nassau · Route efficiency</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="inner">
+        <div class="brand">
+          <svg width="31" height="33" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              stroke="#6fe3c4"
+              fill="none"
+              stroke-width="4.4"
+              d="M5 26V6L27 26V6"
+            />
+            <circle cx="5" cy="26" r="4" fill="#fff" />
+            <circle cx="27" cy="6" r="4" fill="#fff" /></svg
+          >NASSAU
+        </div>
+        <nav id="nav">
+          <button data-tab="overview" class="active">Overview</button
+          ><button data-tab="routes">Routes</button
+          ><button data-tab="modes">Ship modes</button
+          ><button data-tab="audit">Data audit</button>
+        </nav>
+        <button id="export">
+          <svg
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 20 20"
+          >
+            <path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5" /></svg
+          >Export CSV
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="spread heading">
+        <div>
+          <p class="kicker">Nassau Candy Distributor</p>
+          <h1>Shipping route efficiency</h1>
+        </div>
+        <div class="row">
+          <label
+            >Timing view<select id="basis">
+              <option value="scenario">Scenario</option>
+              <option value="recorded">Recorded dates</option>
+              <option value="screened">Screened dates</option>
+            </select></label
+          ><button id="filters">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              stroke="currentColor"
+              stroke-width="1.7"
+              fill="none"
+            >
+              <path d="M2 5h5m4 0h7M2 15h9m4 0h3" />
+              <circle cx="9" cy="5" r="2" />
+              <circle cx="13" cy="15" r="2" /></svg
+            >Filters <span id="count"></span>
+          </button>
+        </div>
+      </div>
+      <section id="condition" class="caution"></section>
+      <div id="selection"></div>
+      <div id="kpis" class="metrics"></div>
+      <div id="main"></div>
+      <section class="papers" aria-label="Project publications">
+        <strong>Project publications</strong
+        ><a
+          href="research-paper.pdf"
+          target="_blank"
+          rel="noopener"
+          >Research paper · 22 pages (PDF)</a
+        ><a
+          href="government-brief.pdf"
+          target="_blank"
+          rel="noopener"
+          >Government brief · 2 pages (PDF)</a
+        >
+      </section>
+      <footer>
+        Arpita Jaiswal &nbsp; / &nbsp; Unified Mentor project 28357 &nbsp; ·
+        &nbsp;
+        <a
+          href="https://mavenanalytics.io/data-playground/us-candy-distributor"
+          target="_blank"
+          rel="noopener"
+          >Maven Analytics</a
+        >
+        &nbsp; · &nbsp;
+        <a href="map-license.txt" target="_blank">US Atlas licence</a>
+      </footer>
+    </main>
+    <dialog id="drawer">
+      <form method="dialog">
+        <div class="spread">
+          <h2>Route filters</h2>
+          <button aria-label="Close" value="cancel">×</button>
+        </div>
+        <div id="fields"></div>
+        <div class="spread actions">
+          <button type="button" id="reset">Reset all</button
+          ><button id="apply" class="solid" value="apply">Apply filters</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="details">
+      <div class="spread">
+        <p class="kicker">Route detail</p>
+        <button
+          aria-label="Close details"
+          onclick="document.querySelector('#details').close()"
+        >
+          ×
+        </button>
+      </div>
+      <div id="trail"></div>
+    </dialog>
+    <script src="data.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
